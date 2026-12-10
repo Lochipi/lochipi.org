@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="emase.ico" type="image/x-icon">
+    <meta name="description" content="Cornelius Emase's work during the Igalia Coding Experience 2026">
+    <meta name="keywords" content="Igalia Coding Experience, SpiderMonkey, WebKit, V8, DevTools, test262, engine262">
+    <meta name="author" content="Cornelius Emase">
+    <title>Cornelius Emase - My work during the CE 2026</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1>My work during the CE 2026</h1>
+    <p><a href="index.html">Back to Home</a> | <a href="about.html">About Me</a></p>
+
+    <h2>Patch status summary</h2>
+
+    <h3>CE 2026 in numbers</h3>
+    <p>(Bugzilla/<a href="https://bugzilla.mozilla.org/user_profile?user_id=790857">Phabricator</a>, as of 3 Dec 2026)</p>
+    <ul>
+        <li>Bugs filed: 10 (7 fixed, 2 open, plus my commit access request)</li>
+        <li>Bugs assigned to me: 13, of which 13 fixed</li>
+        <li>Patches submitted: 21</li>
+        <li>Bugs commented on: 17, with 52 comments made</li>
+        <li>Bugs poked: 18</li>
+        <li>Activity by product: DevTools 34, Core 33, mozilla.org 8</li>
+    </ul>
+
+    <h2>Landed</h2>
+
+    <h3>Dynamic Code Brand Checks (Bug 2046119)</h3>
+    <ul>
+        <li>SpiderMonkey engine patch: <a href="https://phabricator.services.mozilla.com/D311067">D311067</a></li>
+        <li>SpiderMonkey WPT test update: <a href="https://phabricator.services.mozilla.com/D311810">D311810</a></li>
+        <li>WebKit WPT tests update: <a href="https://github.com/WebKit/WebKit/pull/69861">PR 69861</a></li>
+        <li>V8 <code>CreateDynamicFunction</code> per-argument callback: <a href="https://chromium-review.googlesource.com/c/v8/v8/+/8252307">CL 8252307</a></li>
+        <li>Chromium test expectations: <a href="https://chromium-review.googlesource.com/c/chromium/src/+/8253451">CL 8253451</a></li>
+        <li>CSP spec cleanup, removing redundant TrustedScript data checks: <a href="https://github.com/w3c/webappsec-csp/pull/818">webappsec-csp PR 818</a></li>
+    </ul>
+
+    <h3>TC39 proposals</h3>
+    <ul>
+        <li>Export star default, SpiderMonkey (<a href="https://phabricator.services.mozilla.com/D322913">pref</a>, wiring, tests): <a href="https://phabricator.services.mozilla.com/D322914">D322914</a>, <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2065611">Bug 2065611</a></li>
+        <li>Ship Await dictionary, test262 snapshot update and README fix: <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2057270">Bug 2057270</a></li>
+    </ul>
+
+    <h3>Spec conformance fixes</h3>
+    <ul>
+        <li><code>Promise.try</code> using PromiseResolve in the non-error case: <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2062293">Bug 2062293</a></li>
+        <li><code>Iterator.prototype.take/drop</code> RangeError failures (spec comments, fix, and Part 3 removing skip entries): <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2062666">Bug 2062666</a></li>
+    </ul>
+
+    <h3>Firefox DevTools Console</h3>
+    <ul>
+        <li>Console let/const redeclaration: <a href="https://phabricator.services.mozilla.com/D326431">D326431</a></li>
+        <li>Console eval shadowing fix: <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2075356">Bug 2075356</a>, <a href="https://phabricator.services.mozilla.com/D330110">D330110</a>
+            <ul>
+                <li>Follow-ups:
+                    <ul>
+                        <li>Move <code>EvalOptions::setUseInnerBindings()</code> to match getter/setter order: <a href="https://phabricator.services.mozilla.com/D332838">D332838</a></li>
+                        <li>Regressions caused by the shadowing fix: <a href="https://phabricator.services.mozilla.com/D339504">D339504</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li>Fix pre-existing console leakage to window for assignments to same-eval let/const: <a href="https://phabricator.services.mozilla.com/D342915">D342915</a></li>
+        <li>Await in the console: prevent promises being implicitly unwrapped <a href="https://phabricator.services.mozilla.com/D341771">D341771</a></li>
+    </ul>
+
+    <h3>SpiderMonkey JIT refactors</h3>
+    <ul>
+        <li>Move <code>emitBailoutOOL</code> and <code>bailoutIf</code> into <code>CodeGeneratorShared</code>: <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2073439">Bug 2073439</a>, <a href="https://phabricator.services.mozilla.com/D331028">D331028</a></li>
+        <li>Bailout helpers refactor (<code>bailoutCmp32</code>/<code>bailoutTest32</code>/<code>bailoutCmpPtr</code>): <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2071916">Bug 2071916</a>, plus side patch <a href="https://phabricator.services.mozilla.com/D326080">D326080</a></li>
+    </ul>
+
+    <h2>Spec tracking: engine262 and test262</h2>
+
+    <h3>Landed</h3>
+    <ul>
+        <li><code>String.prototype.substr</code> moved from Annex B into the main spec (tc39/ecma262#4087), implemented in engine262, plus removing the two now-passing entries from <code>test/test262/failed</code>: <a href="https://github.com/engine262/engine262/pull/398">engine262 PR 398</a>, closes <a href="https://github.com/engine262/engine262/issues/397">#397</a></li>
+    </ul>
+
+    <h3>In review</h3>
+    <ul>
+        <li><code>RegExpBuiltinExec</code>: in <code>fullUnicode</code> mode, a <code>lastIndex</code> that falls inside a surrogate pair now grabs the whole pair (tc39/ecma262#4111). Issue: <a href="https://github.com/engine262/engine262/issues/399">engine262 #399</a>, fix: <a href="https://github.com/engine262/engine262/pull/400">engine262 PR 400</a>, tests: <a href="https://github.com/tc39/test262/pull/5206">test262 PR 5206</a></li>
+        <li><code>Array.prototype.sort</code> on a length-1 array should skip indexed access: <a href="https://github.com/engine262/engine262/pull/401">engine262 PR 401</a>, tests: <a href="https://github.com/tc39/test262/pull/5213">test262 PR 5213</a></li>
+        <li>Tests for duplicate parameters across the rest parameter: <a href="https://github.com/tc39/test262/pull/5210">test262 PR 5210</a></li>
+    </ul>
+
+    <h2>Reported bugs</h2>
+
+    <h3>Reported and still open</h3>
+    <ul>
+        <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2062664">Bug 2062664</a>: [source-phase-imports] test262 <code>module-source-prototype-chain.js</code> fails (Core, JavaScript Engine). Daniel Minor is working on implementing this feature.</li>
+        <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2058720">Bug 2058720</a>: test262 <code>built-ins/AsyncIteratorPrototype/Symbol.asyncDispose/invokes-return.js</code> fails under <code>--enable-explicit-resource-management</code> (Core, JavaScript Engine). Assigned to an external contributor.</li>
+    </ul>
+
+    <h3>Reported and fixed (patches listed under Landed)</h3>
+    <ul>
+        <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2046119">Bug 2046119</a>: Dynamic Code Brand Checks, don't call ToString on code-like objects in <code>new Function</code></li>
+        <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2062666">Bug 2062666</a>: <code>Iterator.prototype.take</code>/<code>drop</code> test262 RangeError failures</li>
+        <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2071916">Bug 2071916</a>: move the <code>bailoutCmp32</code>/<code>bailoutTest32</code>/<code>bailoutCmpPtr</code> helpers into shared code</li>
+        <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2073439">Bug 2073439</a>: move <code>emitBailoutOOL</code> into <code>CodeGeneratorShared</code></li>
+        <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2075356">Bug 2075356</a>: console eval while paused mutates the outer lexical binding instead of shadowing it</li>
+        <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2080792">Bug 2080792</a>: move <code>EvalOptions::setUseInnerBindings()</code> to match getter/setter order</li>
+        <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2091640">Bug 2091640</a>: console eval while paused, assigning to a same-eval let/const creates a window property</li>
+    </ul>
+
+    <h3>Issues I raised and filed by others</h3>
+    <ul>
+        <li><a href="https://bugzilla.mozilla.org/show_bug.cgi?id=2095555">Bug 2095555</a>: replace mentions of the old Remote Debugging Protocol wiki page in DevTools documentation. Fixed by Nicholas in Firefox 163.</li>
+    </ul>
+
+    <h2>In review</h2>
+    <ul>
+        <li>Dynamic Code Brand Checks, WebKit implementation: <a href="https://github.com/WebKit/WebKit/pull/70340">PR 70340</a></li>
+        <li>There's one WebKit security bug I filed and fixed. I will share more details once it's public.</li>
+    </ul>
+
+</body>
+
+</html>

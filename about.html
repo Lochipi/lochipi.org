@@ -17,11 +17,12 @@
     <p><a href="index.html">Back to Home</a></p>
 
     <h2>Experience</h2>
-    <p>I've worked with so many different organization in Kenya and outside, 
+    <p>I've worked with so many different organizations in Kenya and outside, 
         working on web development and also contributing to the community. 
         I am currently working at Igalia as a Coding Experience student, contributing
         to the Web Standards and JavaScript engines.
     </p>
+    <p>
     <p>
     You can check my contributions to Firefox, WebKit, and V8/Chromium here:
         <a href="https://github.com/mozilla-firefox/firefox/commits?author=Lochipi">Firefox</a>,
@@ -29,17 +30,23 @@
         <a href="https://chromium-review.googlesource.com/q/owner:cemase@igalia.com">V8/Chromium</a>.
         My Mozilla patches are also on
         <a href="https://phabricator.services.mozilla.com/people/revisions/7754/">Phabricator</a>.
+        For the full patch list, check <a href="ce-2026-work.html">what I did during my CE</a>.
     </p>
 
     <h2>Work at Igalia (Coding Experience)</h2>
     <p>
         Since June 2026 I've been in Igalia's Coding Experience program on the Web Languages track.
-        I worked on two different areas.
+        I work on JavaScript engines and standards (TC39 proposals and spec conformance fixes in
+        SpiderMonkey, and Dynamic Code Brand Checks also in JavaScriptCore and V8), and on how the
+        Firefox DevTools Console evaluates code.
     </p>
     <p>
-        <strong>JavaScript engines and standards.</strong> I implement TC39 proposals and fix spec
-        conformance bugs in SpiderMonkey, and for Dynamic Code Brand Checks also in JavaScriptCore and V8.
+        Dynamic Code Brand Checks also involved the specs
+        (<a href="https://github.com/tc39/proposal-dynamic-code-brand-checks/pull/23">proposal PR #23</a>,
+        <a href="https://github.com/w3c/webappsec-csp/pull/818">CSP cleanup</a>).
+        See <a href="ce-2026-work.html">my CE 2026 work page</a> for every patch, bug and blog draft.
     </p>
+
     <ul>
         <li>
             <strong>Dynamic Code Brand Checks:</strong> updated <code>CreateDynamicFunction</code> and the
@@ -69,20 +76,20 @@
         </li>
     </ul>
     <p>
-        <strong>Firefox DevTools.</strong> I work on how the Console evaluates code.
-        So far I've made redeclaring <code>let</code> and <code>const</code> in the Console
-        behave the way developers expect, and fixed a shadowing bug where the Console rewrote
-        <code>let</code>/<code>const</code> to assignments for evals in frames.
-        I'm now working on another Console bug: when code contains an explicit
-        <code>await</code> and evaluates to a Promise, the result is awaited a second time
-        implicitly. I'll keep fixing more Console issues until the end of the program.
+        <strong>Firefox DevTools.</strong> I worked on how the Console evaluates code.
+        I made redeclaring <code>let</code> and <code>const</code> in the Console
+        behave the way developers expect, fixed a shadowing bug where the Console rewrote
+        <code>let</code>/<code>const</code> to assignments for evals in frames, and fixed
+        assignments to a <code>let</code>/<code>const</code> declared in the same eval creating a
+        window property. I also fixed a bug where code with an explicit <code>await</code> that
+        evaluates to a Promise had the result awaited a second time implicitly.
     </p>
 
     <h2>Leadership & Community Involvement</h2>
     <p>
         I was a <strong><a
                 href="https://drive.google.com/file/d/1lWFucqHfRFmqslFPLir6Bnib12tU8n7c/view?usp=sharing">Microsoft
-                Learn Student Ambassador</a></strong> back in campus and later led the <strong> <a
+                Learn Student Ambassador</a></strong> back on campus and later led the <strong> <a
                 href="https://drive.google.com/file/d/1K97lVqwmD3T-2pyc5Vorb4b9eBEpeqGG/view?usp=sharing">Google
                 Developer Student Club (GDSC)</a></strong> during my university years.
         I've actively volunteered to help grow the <strong>Avalanche</strong> ecosystem in Kenya and spoken at various
